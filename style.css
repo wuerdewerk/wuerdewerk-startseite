@@ -276,3 +276,35 @@ footer a{display:inline-block;padding:4px 0}
 .lesen .unter{margin-top:-4px}
 @media(max-width:600px){.card h4{font-size:15.5px;hyphens:auto}}
 .fwmehr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:26px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+
+/* Animationen (Januar 2027) */
+.swap{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+.swap.out{opacity:0;transform:translateY(.25em)}
+.btn.arrow::after,.card small::after,.lk::after{content:"→";display:inline-block;margin-left:.35em;transition:transform .2s ease}
+.btn.arrow:hover::after,.card:hover small::after,.card:focus-visible small::after,.lk:hover::after{transform:translateX(4px)}
+.card{transition:transform .25s ease,border-color .2s ease;transform-style:preserve-3d}
+@keyframes wwshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.shake{animation:wwshake .4s ease}
+.mb{display:none;margin-left:auto;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);position:relative;padding:0}
+.mb span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.mb span:nth-child(1){top:14px}.mb span:nth-child(2){top:21px}.mb span:nth-child(3){top:28px}
+.mb[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mb[aria-expanded=true] span:nth-child(2){opacity:0}
+.mb[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){.mb{display:block}header .wrap{flex-wrap:wrap}header nav{display:none;flex-direction:column;width:100%;overflow:visible;padding:4px 0 10px}header nav.open{display:flex}header nav a{padding:12px;font-size:17px}}
+.fc{margin:8px 0 30px}
+.fc>.btn{min-height:42px;font-size:15px}
+.fcbox{margin-top:16px}
+.stack{position:relative;height:310px;max-width:540px}
+.fcard{position:absolute;inset:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:24px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left;transition:transform .4s ease,opacity .4s ease;color:var(--ink)}
+.fcard.top{border-color:var(--ink);cursor:pointer}
+.fcard .lab{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.fcard .wd{font-size:clamp(28px,4vw,38px);font-weight:700;color:var(--red);line-height:1.1}
+.fcard .hint{font-size:14px;color:var(--muted)}
+.fcard .df{font-size:17px;line-height:1.45;margin:0}
+.fcard .sq{font-size:13px;color:var(--muted)}
+.fcard.flip{transform:rotateY(90deg)}
+.fcard.gone{transform:translateX(115%) rotate(8deg);opacity:0}
+.fcnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.fcnav button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.fcnav span{font-size:14px;color:var(--muted);margin-left:4px}
